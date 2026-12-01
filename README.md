@@ -22,7 +22,7 @@ La marca debe proyectar profesionalismo desde el primer contacto mediante un men
 - Explicar la configuración de redes y equipos, incluidos MikroTik, el monitoreo de disponibilidad por IP y la documentación de topología e inventario en planilla. La oferta corresponde a infraestructura de red, no a vigilancia de cámaras ni seguridad física.
 - Usar textos públicos en portugués de Brasil, orientados a las necesidades del cliente y sin prometer servicios o condiciones no confirmados.
 - El WhatsApp oficial de contacto con el CEO fue confirmado por el usuario y está enlazado desde la portada. No inventar otros canales ni formularios.
-- La razón social y el CNPJ fueron confirmados por el usuario y aparecen en el borrador de privacidad; no publicar la dirección particular. Instagram y Facebook están enlazados en el pie.
+- La razón social y el CNPJ fueron confirmados por el usuario y aparecen en la política de privacidad; no publicar la dirección particular. Instagram y Facebook están enlazados en el pie.
 
 ### Forma de trabajo
 
@@ -45,7 +45,7 @@ La marca debe proyectar profesionalismo desde el primer contacto mediante un men
 dist/                       Archivos públicos del sitio estático
   index.html                Contenido semántico y metadatos SEO
   404.html                  Página de error
-  privacidade.html          Borrador de política de privacidad para pruebas
+  privacidade.html          Política de privacidad
   assets/css/base.css       Variables, tipografía y reglas generales
   assets/css/components.css Navegación, botones y componentes comunes
   assets/css/home.css       Composición de las secciones de inicio
@@ -69,25 +69,24 @@ Visitar http://localhost:8080 y detener con Ctrl+C. No es necesario instalar Pyt
 
 Revisar a 320, 360, 390, 768 y 1280 píxeles: navegación, ausencia de desbordamiento, imagen del CEO y todas las secciones. Con teclado, comprobar enlace de salto, foco visible, botón de menú, Enter/Espacio y cierre con Escape. Sin JavaScript, los enlaces de navegación permanecen visibles. Comprobar también zoom al 200 % y preferencia de movimiento reducido.
 
-## Preparar despliegue de prueba
+## Preparar el despliegue estático
 
-El sitio publicado debe tomar como raíz el contenido de `dist/`; no necesita comando de compilación. Si Vercel se conecta a un repositorio cuya raíz contiene `dist/`, configurar la salida estática como `dist`. Comprobar en la configuración efectiva del proyecto que no haya un directorio raíz o comando heredado que cambie esa ruta.
+El sitio es estático y no necesita comando de compilación. Para publicarlo en Hostinger, subir el contenido de `dist/` a la raíz pública asignada al dominio y comprobar que la URL del dominio sirva `index.html`, los recursos y las páginas secundarias. La versión de prueba de Vercel es independiente.
 
-Después del despliegue de prueba, verificar la portada, sus imágenes y scripts, la página de privacidad, el aviso, el menú y los enlaces de WhatsApp. Comprobar también una URL inexistente anidada: servir `404.html` con estado 404 depende de la configuración de la plataforma, no del servidor local de prueba. Sus enlaces parten de la raíz del sitio, por lo que deben probarse mediante HTTP y no abriendo el archivo directamente.
+Después del despliegue, verificar la portada, sus imágenes y scripts, la página de privacidad, el aviso, el menú y los enlaces de WhatsApp. Comprobar también una URL inexistente anidada: servir `404.html` con estado 404 depende de la configuración de la plataforma, no del servidor local de prueba. Sus enlaces parten de la raíz del sitio, por lo que deben probarse mediante HTTP y no abriendo el archivo directamente.
 
-La política es un borrador y la configuración del proveedor aún debe revisarse; este despliegue no equivale a una publicación comercial definitiva. Cloudflare será el destino previsto para el lanzamiento y requiere una validación independiente.
+La política describe el tratamiento informado para WhatsApp y Hostinger. Antes de considerar definitivo el lanzamiento, comprobar que el sitio esté efectivamente alojado en Hostinger y que sus ajustes de registros y cookies coincidan con el texto publicado.
 
 ## Pendientes antes de publicar
 
 - Revisar el tamaño del logo en la cabecera y el pie y la legibilidad del favicon en la pestaña del navegador. Revisar en móvil el recorte de la foto.
 - Completar las condiciones del monitoreo: frecuencia, dispositivos, notificaciones y límites de atención.
 - Confirmar alcance de sitios web: contenidos, imágenes, páginas, dominio, alojamiento y mantenimiento.
-- Completar y revisar legalmente el borrador de privacidad antes del lanzamiento comercial, incluidas las bases legales, la existencia de copias de seguridad y las prácticas de los proveedores. El usuario indicó que los datos recibidos para presupuestos se eliminan manualmente una semana después de recibirlos. No publicar la dirección particular sin necesidad confirmada.
-- Verificar registros, cookies y tecnologías de Vercel durante las pruebas y de Cloudflare antes de la publicación definitiva. Si se incorporan cookies o tecnologías opcionales, implementar su control real antes de activarlas y actualizar la política.
+- Verificar tras la migración a Hostinger que los registros, cookies y tecnologías efectivamente habilitados coincidan con la política. Si se incorporan herramientas opcionales, actualizar el texto y sus controles antes de activarlas.
 - Definir dominio y completar URL canónica y metadatos sociales.
 
 ## Implementación actual
 
-La portada contiene la foto del CEO en el hero, el logo oficial, dos líneas de servicio, proceso de trabajo y contacto directo por WhatsApp. La navegación principal lleva directamente a cada público; el menú móvil se controla con JavaScript vanilla por debajo de 960 px y, sin JavaScript, los enlaces permanecen visibles. El botón de WhatsApp abre un enlace externo, sin scripts de terceros. El código actual no incluye formulario ni cookies de analítica o publicidad. La página de privacidad es un borrador para pruebas; el aviso inicial es informativo, no registra consentimiento y reaparece al recargar la portada. Sin JavaScript el aviso no aparece, pero el enlace al borrador sigue en el pie.
+La portada contiene la foto del CEO en el hero, el logo oficial, dos líneas de servicio, proceso de trabajo y contacto directo por WhatsApp. La navegación principal lleva directamente a cada público; el menú móvil se controla con JavaScript vanilla por debajo de 960 px y, sin JavaScript, los enlaces permanecen visibles. El botón de WhatsApp abre un enlace externo, sin scripts de terceros. El código actual no incluye formulario ni herramientas propias de análisis de audiencia o publicidad. La página de privacidad informa sobre el uso de WhatsApp y el alojamiento previsto en Hostinger; el aviso inicial es informativo, no registra consentimiento y reaparece al recargar la portada. Sin JavaScript el aviso no aparece, pero la política sigue accesible desde el pie.
 
-Sitio estático sin comando de build; los archivos públicos están en `dist`. Los recursos usan rutas relativas salvo en `404.html`, que usa rutas desde la raíz para funcionar en direcciones anidadas. La publicación y el directorio raíz de Vercel deben verificarse antes de cada despliegue.
+Sitio estático sin comando de build; los archivos públicos están en `dist`. Los recursos usan rutas relativas salvo en `404.html`, que usa rutas desde la raíz para funcionar en direcciones anidadas. La raíz pública del dominio en Hostinger debe verificarse antes de cada despliegue.

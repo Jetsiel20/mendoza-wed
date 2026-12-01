@@ -242,6 +242,58 @@
   color: #c4cfdd;
 }
 
+.intercom-feature {
+  margin-top: 1.25rem;
+  padding: clamp(1.35rem, 5vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+}
+
+.intercom-feature__media {
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  height: auto;
+  margin: 1.5rem auto 0;
+  border-radius: var(--radius-card);
+}
+
+@media (min-width: 900px) {
+  .intercom-feature {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .intercom-feature__media {
+    margin: 0;
+  }
+}
+
+.intercom-feature h3 {
+  margin-bottom: 0.85rem;
+  font-size: clamp(1.65rem, 5vw, 2.35rem);
+  letter-spacing: -0.045em;
+}
+
+.intercom-feature__summary {
+  max-width: 46rem;
+  margin-bottom: 1rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+}
+
+.intercom-feature__scope {
+  max-width: 48rem;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
 .process-layout {
   display: grid;
   gap: 2rem;
