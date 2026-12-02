@@ -63,15 +63,10 @@
 
 .hero-photo-slot {
   position: relative;
-  display: flex;
   width: 100%;
   min-width: 0;
   min-height: 15rem;
   aspect-ratio: 1.45;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
   overflow: hidden;
   margin: 0;
   border: 1px solid rgba(204, 224, 248, 0.3);
